@@ -1,0 +1,1772 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Терминологический диктант — Древняя и Средневековая Русь</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --surface: #141b33;
+      --surface-2: #1c2545;
+      --border: #2a3663;
+      --text: #f3f6ff;
+      --muted: #9aa7d1;
+      --primary: #5b7cfa;
+      --primary-hover: #4668f2;
+      --success: #22c55e;
+      --success-bg: rgba(34, 197, 94, 0.14);
+      --danger: #ef4444;
+      --danger-bg: rgba(239, 68, 68, 0.14);
+      --warn: #f59e0b;
+      --warn-bg: rgba(245, 158, 11, 0.14);
+      --shadow: 0 18px 50px rgba(0, 0, 0, 0.35);
+      --radius: 20px;
+    }
+
+    body.light {
+      --bg: #eef2fb;
+      --surface: #ffffff;
+      --surface-2: #f4f7fe;
+      --border: #d9e1f2;
+      --text: #161e38;
+      --muted: #5d698c;
+      --primary: #4263eb;
+      --primary-hover: #364fc7;
+      --success: #16a34a;
+      --success-bg: rgba(22, 163, 74, 0.12);
+      --danger: #dc2626;
+      --danger-bg: rgba(220, 38, 38, 0.12);
+      --warn: #d97706;
+      --warn-bg: rgba(217, 119, 6, 0.12);
+      --shadow: 0 16px 40px rgba(24, 39, 75, 0.1);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100dvh;
+      overflow: hidden;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+    }
+
+    .app {
+      width: 100%;
+      height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      padding: clamp(8px, 1.4vw, 18px);
+      gap: clamp(8px, 1.2vh, 14px);
+      max-width: 1360px;
+      margin: 0 auto;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 8px 12px;
+      flex-shrink: 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-badge {
+      background: linear-gradient(135deg, var(--primary), #7c3aed);
+      color: #fff;
+      font-weight: 800;
+      font-size: 13px;
+      padding: 6px 10px;
+      border-radius: 10px;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-weight: 700;
+      font-size: clamp(14px, 1.8vw, 17px);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .nav-tabs {
+      display: flex;
+      gap: 6px;
+      flex: 1;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      font-weight: 600;
+      font-size: clamp(12px, 1.4vw, 14px);
+      padding: 8px 14px;
+      border-radius: 11px;
+      cursor: pointer;
+      transition: 0.18s ease;
+    }
+
+    .tab-btn:hover {
+      background: var(--surface-2);
+      color: var(--text);
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .icon-btn {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 7px 10px;
+      font-size: 14px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      transition: 0.15s;
+    }
+
+    .icon-btn:hover {
+      border-color: var(--primary);
+    }
+
+    .workspace {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .view {
+      display: none;
+      flex: 1;
+      min-height: 0;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .view.active {
+      display: flex;
+    }
+
+    .subbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      flex-shrink: 0;
+    }
+
+    .pill-group {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .pill {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+
+    .pill.active {
+      background: var(--surface-2);
+      color: var(--text);
+      border-color: var(--primary);
+    }
+
+    .progress-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .progress-track {
+      width: clamp(90px, 18vw, 220px);
+      height: 8px;
+      background: var(--surface-2);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary), var(--success));
+      width: 0%;
+      transition: width 0.25s ease;
+    }
+
+    .card-stage {
+      flex: 1;
+      min-height: 0;
+      perspective: 1600px;
+      display: flex;
+      align-items: stretch;
+      justify-content: center;
+      position: relative;
+      user-select: none;
+    }
+
+    .flashcard {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.48s cubic-bezier(0.22, 0.85, 0.36, 1);
+      cursor: pointer;
+    }
+
+    .flashcard.flipped {
+      transform: rotateY(180deg);
+    }
+
+    .card-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: clamp(20px, 4vw, 48px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow-y: auto;
+    }
+
+    .card-front {
+      transform: rotateY(0deg);
+    }
+
+    .card-back {
+      transform: rotateY(180deg);
+      background: linear-gradient(165deg, var(--surface) 0%, var(--surface-2) 100%);
+    }
+
+    .card-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      color: var(--muted);
+      font-weight: 600;
+      gap: 10px;
+    }
+
+    .status-tag {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .status-tag.known {
+      background: var(--success-bg);
+      color: var(--success);
+    }
+
+    .status-tag.learning {
+      background: var(--warn-bg);
+      color: var(--warn);
+    }
+
+    .card-content {
+      margin: auto 0;
+      text-align: center;
+      padding: 16px 0;
+    }
+
+    .card-term {
+      font-size: clamp(26px, 5vw, 54px);
+      font-weight: 800;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+    }
+
+    .card-def {
+      font-size: clamp(18px, 2.7vw, 31px);
+      font-weight: 500;
+      line-height: 1.45;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .card-hint {
+      text-align: center;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .card-controls {
+      display: grid;
+      grid-template-columns: auto 1fr 1fr auto;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-weight: 700;
+      font-size: clamp(13px, 1.6vw, 15px);
+      padding: clamp(11px, 1.7vh, 15px) 16px;
+      border-radius: 14px;
+      cursor: pointer;
+      transition: 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      transform: translateY(-1px);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+    }
+
+    .btn-know {
+      background: var(--success-bg);
+      border-color: rgba(34, 197, 94, 0.4);
+      color: var(--success);
+    }
+
+    .btn-again {
+      background: var(--warn-bg);
+      border-color: rgba(245, 158, 11, 0.4);
+      color: var(--warn);
+    }
+
+    .quiz-panel {
+      flex: 1;
+      min-height: 0;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: clamp(16px, 3vw, 34px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      overflow-y: auto;
+    }
+
+    .quiz-prompt-label {
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+    }
+
+    .quiz-question {
+      font-size: clamp(19px, 2.8vw, 32px);
+      font-weight: 800;
+      line-height: 1.38;
+      margin: auto 0;
+      padding: 6px 0;
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .opt-btn {
+      border: 2px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      border-radius: 15px;
+      padding: clamp(14px, 2.2vh, 22px) 16px;
+      text-align: left;
+      font-size: clamp(14px, 1.7vw, 18px);
+      font-weight: 600;
+      line-height: 1.35;
+      cursor: pointer;
+      transition: 0.15s;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .opt-num {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .opt-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+    }
+
+    .opt-btn.correct {
+      background: var(--success-bg);
+      border-color: var(--success);
+      color: var(--success);
+    }
+
+    .opt-btn.wrong {
+      background: var(--danger-bg);
+      border-color: var(--danger);
+      color: var(--danger);
+    }
+
+    .write-box {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .text-input, .fact-textarea {
+      width: 100%;
+      padding: 15px 17px;
+      font-size: clamp(15px, 2vw, 20px);
+      font-weight: 600;
+      font-family: inherit;
+      background: var(--surface-2);
+      color: var(--text);
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      outline: none;
+    }
+
+    .fact-textarea {
+      min-height: clamp(110px, 22vh, 220px);
+      resize: vertical;
+      font-weight: 500;
+      line-height: 1.45;
+    }
+
+    .text-input:focus, .fact-textarea:focus {
+      border-color: var(--primary);
+    }
+
+    .feedback-banner {
+      padding: 12px 16px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 15px;
+      line-height: 1.45;
+      display: none;
+    }
+
+    .feedback-banner.show {
+      display: block;
+    }
+
+    .feedback-banner.ok {
+      background: var(--success-bg);
+      color: var(--success);
+      border: 1px solid rgba(34, 197, 94, 0.35);
+    }
+
+    .feedback-banner.bad {
+      background: var(--danger-bg);
+      color: var(--danger);
+      border: 1px solid rgba(239, 68, 68, 0.35);
+    }
+
+    .feedback-banner.info {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--primary);
+    }
+
+    .kw-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .kw-chip {
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .kw-chip.hit {
+      background: var(--success-bg);
+      color: var(--success);
+    }
+
+    .kw-chip.miss {
+      background: var(--danger-bg);
+      color: var(--danger);
+    }
+
+    .result-score {
+      font-size: clamp(34px, 6vw, 62px);
+      font-weight: 900;
+      line-height: 1.1;
+    }
+
+    .result-badge {
+      display: inline-block;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 15px;
+      margin-top: 8px;
+    }
+
+    .mistakes-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      overflow-y: auto;
+      max-height: 46vh;
+      padding-right: 4px;
+    }
+
+    .mistake-item {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 14px;
+      line-height: 1.45;
+    }
+
+    .list-wrap {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 360px), 1fr));
+      gap: 10px;
+      padding-right: 2px;
+      align-content: start;
+    }
+
+    .term-row {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .term-row-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .term-row-title {
+      font-weight: 800;
+      font-size: 17px;
+      color: var(--primary);
+    }
+
+    .term-row-def {
+      font-size: 14px;
+      line-height: 1.45;
+      color: var(--text);
+    }
+
+    .search-input {
+      flex: 1;
+      min-width: 180px;
+      padding: 9px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 14px;
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: var(--primary);
+    }
+
+    @media (max-width: 720px) {
+      .app {
+        padding: 6px;
+        gap: 6px;
+      }
+
+      .topbar {
+        padding: 8px;
+        border-radius: 14px;
+      }
+
+      .brand-title {
+        display: none;
+      }
+
+      .nav-tabs {
+        order: 3;
+        width: 100%;
+        justify-content: space-between;
+      }
+
+      .tab-btn {
+        flex: 1;
+        padding: 8px 4px;
+        font-size: 12px;
+        text-align: center;
+      }
+
+      .options-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .card-controls {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .card-controls .nav-arrow-prev {
+        order: 3;
+      }
+
+      .card-controls .nav-arrow-next {
+        order: 4;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-badge">30 терминов</span>
+      <span class="brand-title">Терминологический диктант</span>
+    </div>
+
+    <nav class="nav-tabs" id="navTabs">
+      <button class="tab-btn active" data-tab="cards">Карточки</button>
+      <button class="tab-btn" data-tab="learn">Заучивание</button>
+      <button class="tab-btn" data-tab="test">Тест / Диктант</button>
+      <button class="tab-btn" data-tab="list">Словарь</button>
+    </nav>
+
+    <div class="top-actions">
+      <button class="icon-btn" id="themeBtn" title="Сменить тему">🌓</button>
+      <button class="icon-btn" id="fsBtn" title="На весь экран">⛶</button>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <!-- VIEW 1: FLASHCARDS -->
+    <section class="view active" id="view-cards">
+      <div class="subbar">
+        <div class="pill-group">
+          <button class="pill active" data-filter="all">Все (<span id="countAll">30</span>)</button>
+          <button class="pill" data-filter="learning">Учить (<span id="countLearn">30</span>)</button>
+          <button class="pill" data-filter="known">Знаю (<span id="countKnown">0</span>)</button>
+          <button class="pill" id="flipModeBtn">Сначала: Термин</button>
+          <button class="pill" id="shuffleCardsBtn">🔀 Перемешать</button>
+        </div>
+        <div class="progress-wrap">
+          <span id="cardCounter">1 / 30</span>
+          <div class="progress-track"><div class="progress-fill" id="cardsProgress"></div></div>
+        </div>
+      </div>
+
+      <div class="card-stage" id="cardStage">
+        <div class="flashcard" id="flashcard">
+          <div class="card-face card-front">
+            <div class="card-meta">
+              <span id="frontSideLabel">ТЕРМИН №1</span>
+              <span class="status-tag learning" id="frontStatus">Учить</span>
+            </div>
+            <div class="card-content" id="frontContent"></div>
+            <div class="card-hint">Нажмите на карточку или [Пробел], чтобы перевернуть • Свайп ←/→ на телефоне</div>
+          </div>
+          <div class="card-face card-back">
+            <div class="card-meta">
+              <span id="backSideLabel">ОПРЕДЕЛЕНИЕ</span>
+              <span class="status-tag learning" id="backStatus">Учить</span>
+            </div>
+            <div class="card-content" id="backContent"></div>
+            <div class="card-hint">Отметьте «Знаю» или «Ещё учу» внизу</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-controls">
+        <button class="btn nav-arrow-prev" id="prevCardBtn">← Назад</button>
+        <button class="btn btn-again" id="markAgainBtn">↻ Ещё учу [1]</button>
+        <button class="btn btn-know" id="markKnowBtn">✓ Знаю [2]</button>
+        <button class="btn nav-arrow-next" id="nextCardBtn">Вперёд →</button>
+      </div>
+    </section>
+
+    <!-- VIEW 2: LEARN MODE -->
+    <section class="view" id="view-learn">
+      <div class="subbar">
+        <div class="pill-group">
+          <button class="pill active" id="learnDirBtn">Вопрос: Определение → Термин</button>
+          <button class="pill" id="learnRestartBtn">↻ Начать заново</button>
+        </div>
+        <div class="progress-wrap">
+          <span id="learnStats">Освоено: 0 / 30</span>
+          <div class="progress-track"><div class="progress-fill" id="learnProgress"></div></div>
+        </div>
+      </div>
+
+      <div class="quiz-panel" id="learnPanel"></div>
+    </section>
+
+    <!-- VIEW 3: TEST / DICTATION -->
+    <section class="view" id="view-test">
+      <div class="subbar">
+        <div class="pill-group">
+          <button class="pill active" data-testmode="choice">Выбор ответа</button>
+          <button class="pill" data-testmode="write">Вписать термин</button>
+          <button class="pill" data-testmode="fact">✍️ Расписать определение (для ИИ)</button>
+          <button class="pill" id="testCountBtn">Вопросов: 30 (полный)</button>
+          <button class="pill" id="startTestBtn">▶ Новый тест</button>
+        </div>
+        <div class="progress-wrap">
+          <span id="testCounter">0 / 30</span>
+          <div class="progress-track"><div class="progress-fill" id="testProgress"></div></div>
+        </div>
+      </div>
+
+      <div class="quiz-panel" id="testPanel"></div>
+    </section>
+
+    <!-- VIEW 4: ALL TERMS LIST -->
+    <section class="view" id="view-list">
+      <div class="subbar">
+        <input class="search-input" id="searchInput" type="search" placeholder="Поиск по термину или определению..." />
+        <div class="pill-group">
+          <button class="pill" id="resetProgressBtn">Сбросить прогресс</button>
+        </div>
+      </div>
+      <div class="list-wrap" id="termsList"></div>
+    </section>
+  </main>
+</div>
+
+<script>
+const TERMS = [
+  {
+    id: 1,
+    term: "вервь",
+    aliases: ["вервь"],
+    def: "Соседская община у восточных славян по «Русской Правде» (от слова «верёвка»), члены которой были связаны круговой порукой."
+  },
+  {
+    id: 2,
+    term: "старцы градские",
+    aliases: ["старцы градские", "градские старцы"],
+    def: "Представители знати и городских старейшин на Руси IX–XI вв., участвовавшие в управлении городом и входившие в совет при князе наряду с боярами."
+  },
+  {
+    id: 3,
+    term: "вира",
+    aliases: ["вира"],
+    def: "Денежный штраф в пользу князя за убийство свободного человека (40 или 80 гривен по «Русской Правде»)."
+  },
+  {
+    id: 4,
+    term: "лествица",
+    aliases: ["лествица", "лествичное право", "лествичная система"],
+    def: "Порядок наследования княжеского стола по старшинству в роду (от старшего брата к младшему, а затем к старшему племяннику)."
+  },
+  {
+    id: 5,
+    term: "отчина",
+    aliases: ["отчина", "вотчина"],
+    def: "Наследственное владение, передававшееся от отца к сыну: княжеский стол (княжество), полученный по наследству, или наследственное феодальное земельное владение боярина (вотчина)."
+  },
+  {
+    id: 6,
+    term: "рядович",
+    aliases: ["рядович"],
+    def: "Человек в Древней Руси, поступивший в зависимость к землевладельцу по договору («ряду») о выполнении определённых работ."
+  },
+  {
+    id: 7,
+    term: "смерд",
+    aliases: ["смерд"],
+    def: "Зависимый или лично свободный крестьянин Древней Руси, занимавшийся земледелием и выполнявший повинности в пользу князя."
+  },
+  {
+    id: 8,
+    term: "изгой",
+    aliases: ["изгой"],
+    def: "Человек, утративший прежнее общественное положение и оказавшийся вне своей социальной группы (например, князь, лишившийся права на наследование, выкупившийся холоп, разорившийся купец), находившийся под защитой церкви."
+  },
+  {
+    id: 9,
+    term: "тиун",
+    aliases: ["тиун"],
+    def: "Княжеский или боярский приказчик, управляющий хозяйством, двором или отдельной отраслью (например, тиун конюший), а также выполнявший судебные функции."
+  },
+  {
+    id: 10,
+    term: "закуп",
+    aliases: ["закуп"],
+    def: "Зависимый человек (смерд) в Древней Руси, взявший у господина ссуду («купу») и обязанный отрабатывать её до возврата долга."
+  },
+  {
+    id: 11,
+    term: "отроки",
+    aliases: ["отроки", "отрок"],
+    def: "Младшие дружинники, княжеские слуги, выполнявшие административные, хозяйственные, судебные и военные поручения."
+  },
+  {
+    id: 12,
+    term: "старшая дружина",
+    aliases: ["старшая дружина"],
+    def: "Наиболее знатная и приближённая к князю часть дружины, состоявшая из бояр и опытных воинов (советники, воеводы, посадники)."
+  },
+  {
+    id: 13,
+    term: "поместная система",
+    aliases: ["поместная система"],
+    def: "Система предоставления служилым людям земельных владений (поместий) за военную или государственную службу без права свободного распоряжения ими как собственностью (конец XV–XVII вв.)."
+  },
+  {
+    id: 14,
+    term: "феод-аллод",
+    aliases: ["феод-аллод", "аллод", "феод аллод"],
+    def: "Земельное владение в полной, безусловной наследственной собственности владельца (аллод — аналог вотчины); феод — наследственное условное земельное держание за службу."
+  },
+  {
+    id: 15,
+    term: "феод-бенефиция",
+    aliases: ["феод-бенефиция", "феод-бенефиций", "бенефиция", "бенефиций"],
+    def: "Бенефиций — условное земельное владение за службу на срок службы или жизни без права наследования (аналог раннего поместья); феод — наследственное владение, связанное с несением службы."
+  },
+  {
+    id: 16,
+    term: "вклады по душе",
+    aliases: ["вклады по душе", "вклад по душе"],
+    def: "Пожертвования (земли, деньги, имущество) монастырям и церквям за вечное поминовение души умершего человека или вкладчика."
+  },
+  {
+    id: 17,
+    term: "право отъезда",
+    aliases: ["право отъезда"],
+    def: "Право князей и бояр переходить на службу от одного князя к другому с сохранением своих вотчин и без обвинения в измене (до конца XV – начала XVI в.)."
+  },
+  {
+    id: 18,
+    term: "удел",
+    aliases: ["удел"],
+    def: "Часть княжества, выделенная в наследственное владение и управление отдельному (обычно младшему) князю из правящего рода."
+  },
+  {
+    id: 19,
+    term: "баскак",
+    aliases: ["баскак"],
+    def: "Представитель ордынского хана, руководитель военных отрядов монголо-татар на Руси (XIII – нач. XIV в.), следивший за деятельностью князей, переписью и сбором дани."
+  },
+  {
+    id: 20,
+    term: "ярлык на княжение",
+    aliases: ["ярлык на княжение", "ярлык"],
+    def: "Ханская грамота в Золотой Орде, дававшая русскому князю право на княжение, в том числе на великое княжение Владимирское."
+  },
+  {
+    id: 21,
+    term: "ордынский выход",
+    aliases: ["ордынский выход", "выход"],
+    def: "Регулярная дань, которую русские земли платили Золотой Орде в XIII–XV веках (до 1480 г.)."
+  },
+  {
+    id: 22,
+    term: "темник",
+    aliases: ["темник"],
+    def: "Военачальник в Монгольской империи и Золотой Орде, начальник над «тьмой» (туменом), то есть десятком тысяч воинов."
+  },
+  {
+    id: 23,
+    term: "багатур",
+    aliases: ["багатур"],
+    def: "Почётный титул и воинское звание у монгольских и тюркских народов со значением «герой», «богатырь»."
+  },
+  {
+    id: 24,
+    term: "стригольники",
+    aliases: ["стригольники"],
+    def: "Участники первого крупного еретического религиозного движения на Руси (XIV–XV вв., Псков и Новгород), выступавшие против порядков официальной церкви, в частности против продажи церковных должностей и платы за таинства."
+  },
+  {
+    id: 25,
+    term: "государев двор",
+    aliases: ["государев двор"],
+    def: "Высшая корпорация служилых чинов (бояр, окольничих, дворян) при великом князе и царе, сложившаяся при Иване III."
+  },
+  {
+    id: 26,
+    term: "система местничества",
+    aliases: ["система местничества", "местничество"],
+    def: "Порядок распределения высших должностей в Русском государстве (XV–XVII вв.) по соотношению между знатностью рода и служебным положением предков (отменена в 1682 г.)."
+  },
+  {
+    id: 27,
+    term: "опричнина",
+    aliases: ["опричнина"],
+    def: "Особое территориальное образование в составе России, являвшееся личным владением Ивана IV Грозного (с собственным войском и казной), а также его внутренняя политика (1565–1572 гг.) с массовыми репрессиями для укрепления самодержавия."
+  },
+  {
+    id: 28,
+    term: "земщина",
+    aliases: ["земщина"],
+    def: "Основная территория Русского государства в 1565–1572 гг., не вошедшая в состав опричнины и находившаяся под управлением Боярской думы и земских приказов."
+  },
+  {
+    id: 29,
+    term: "судебник",
+    aliases: ["судебник"],
+    def: "Общерусский сборник законов (1497 г., 1550 г.), устанавливавший единые нормы судопроизводства и управления государством."
+  },
+  {
+    id: 30,
+    term: "нестяжатели",
+    aliases: ["нестяжатели"],
+    def: "Церковно-политическое течение в Русской церкви (конец XV – начало XVI в., Нил Сорский), выступавшее против монастырского землевладения и накопления богатств духовенством."
+  }
+];
+
+const STORAGE_KEY = "hist_rus_dictation_v2";
+let saved = {};
+try { saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}"); } catch {}
+
+let knownIds = new Set(Array.isArray(saved.knownIds) ? saved.knownIds : []);
+if (saved.theme === "light") document.body.classList.add("light");
+
+function persist() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify({
+    knownIds: [...knownIds],
+    theme: document.body.classList.contains("light") ? "light" : "dark"
+  }));
+}
+
+function shuffle(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function normalize(str) {
+  return String(str)
+    .toLowerCase()
+    .replace(/ё/g, "е")
+    .replace(/[«»"'.,!?()—–-]/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function escapeHtml(s) {
+  return String(s)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function copyText(text, btn) {
+  const done = () => {
+    if (!btn) return;
+    const old = btn.textContent;
+    btn.textContent = "✓ Скопировано! Вставьте в чат (Ctrl+V)";
+    setTimeout(() => { btn.textContent = old; }, 2400);
+  };
+  if (navigator.clipboard?.writeText) {
+    navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done));
+  } else {
+    fallbackCopy(text, done);
+  }
+}
+
+function fallbackCopy(text, cb) {
+  const ta = document.createElement("textarea");
+  ta.value = text;
+  ta.style.cssText = "position:fixed;left:-9999px;top:0;";
+  document.body.appendChild(ta);
+  ta.select();
+  try { document.execCommand("copy"); } catch {}
+  document.body.removeChild(ta);
+  cb();
+}
+
+document.getElementById("navTabs").addEventListener("click", (e) => {
+  const btn = e.target.closest(".tab-btn");
+  if (!btn) return;
+  const tab = btn.dataset.tab;
+  document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b === btn));
+  document.querySelectorAll(".view").forEach(v => v.classList.toggle("active", v.id === "view-" + tab));
+  if (tab === "cards") renderCard();
+  if (tab === "list") renderList();
+});
+
+document.getElementById("themeBtn").addEventListener("click", () => {
+  document.body.classList.toggle("light");
+  persist();
+});
+
+document.getElementById("fsBtn").addEventListener("click", () => {
+  if (!document.fullscreenElement) {
+    document.documentElement.requestFullscreen?.().catch(() => {});
+  } else {
+    document.exitFullscreen?.();
+  }
+});
+
+// ===================== 1. FLASHCARDS =====================
+let cardFilter = "all";
+let cardOrder = [...TERMS];
+let cardIdx = 0;
+let termFirst = true;
+
+function getFilteredCards() {
+  if (cardFilter === "known") return cardOrder.filter(t => knownIds.has(t.id));
+  if (cardFilter === "learning") return cardOrder.filter(t => !knownIds.has(t.id));
+  return cardOrder;
+}
+
+function updateCounts() {
+  document.getElementById("countAll").textContent = TERMS.length;
+  document.getElementById("countKnown").textContent = knownIds.size;
+  document.getElementById("countLearn").textContent = TERMS.length - knownIds.size;
+}
+
+function renderCard() {
+  updateCounts();
+  const list = getFilteredCards();
+  const fc = document.getElementById("flashcard");
+  fc.classList.remove("flipped");
+
+  if (list.length === 0) {
+    document.getElementById("cardCounter").textContent = "0 / 0";
+    document.getElementById("cardsProgress").style.width = "100%";
+    document.getElementById("frontSideLabel").textContent = "ГОТОВО";
+    document.getElementById("frontContent").innerHTML = `<div class="card-def">В этой категории нет карточек 🎉<br><br>Выберите «Все» или перейдите в режим «Тест».</div>`;
+    document.getElementById("backContent").innerHTML = document.getElementById("frontContent").innerHTML;
+    document.getElementById("prevCardBtn").disabled = true;
+    document.getElementById("nextCardBtn").disabled = true;
+    document.getElementById("markAgainBtn").disabled = true;
+    document.getElementById("markKnowBtn").disabled = true;
+    return;
+  }
+
+  if (cardIdx >= list.length) cardIdx = 0;
+  if (cardIdx < 0) cardIdx = list.length - 1;
+
+  const item = list[cardIdx];
+  const isKnown = knownIds.has(item.id);
+
+  document.getElementById("cardCounter").textContent = `${cardIdx + 1} / ${list.length}`;
+  document.getElementById("cardsProgress").style.width = `${((cardIdx + 1) / list.length) * 100}%`;
+
+  const statusText = isKnown ? "Знаю" : "Учить";
+  const statusClass = "status-tag " + (isKnown ? "known" : "learning");
+  document.getElementById("frontStatus").textContent = statusText;
+  document.getElementById("frontStatus").className = statusClass;
+  document.getElementById("backStatus").textContent = statusText;
+  document.getElementById("backStatus").className = statusClass;
+
+  if (termFirst) {
+    document.getElementById("frontSideLabel").textContent = `ТЕРМИН №${item.id}`;
+    document.getElementById("backSideLabel").textContent = `ОПРЕДЕЛЕНИЕ • №${item.id}`;
+    document.getElementById("frontContent").innerHTML = `<div class="card-term">${item.term}</div>`;
+    document.getElementById("backContent").innerHTML = `<div class="card-def">${item.def}</div>`;
+  } else {
+    document.getElementById("frontSideLabel").textContent = `ОПРЕДЕЛЕНИЕ • №${item.id}`;
+    document.getElementById("backSideLabel").textContent = `ТЕРМИН №${item.id}`;
+    document.getElementById("frontContent").innerHTML = `<div class="card-def">${item.def}</div>`;
+    document.getElementById("backContent").innerHTML = `<div class="card-term">${item.term}</div>`;
+  }
+
+  document.getElementById("prevCardBtn").disabled = list.length <= 1;
+  document.getElementById("nextCardBtn").disabled = list.length <= 1;
+  document.getElementById("markAgainBtn").disabled = false;
+  document.getElementById("markKnowBtn").disabled = false;
+}
+
+document.getElementById("flashcard").addEventListener("click", () => {
+  if (getFilteredCards().length) {
+    document.getElementById("flashcard").classList.toggle("flipped");
+  }
+});
+
+document.querySelectorAll("[data-filter]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll("[data-filter]").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    cardFilter = btn.dataset.filter;
+    cardIdx = 0;
+    renderCard();
+  });
+});
+
+document.getElementById("flipModeBtn").addEventListener("click", (e) => {
+  termFirst = !termFirst;
+  e.target.textContent = termFirst ? "Сначала: Термин" : "Сначала: Определение";
+  renderCard();
+});
+
+document.getElementById("shuffleCardsBtn").addEventListener("click", () => {
+  cardOrder = shuffle(TERMS);
+  cardIdx = 0;
+  renderCard();
+});
+
+document.getElementById("prevCardBtn").addEventListener("click", () => {
+  cardIdx--;
+  renderCard();
+});
+
+document.getElementById("nextCardBtn").addEventListener("click", () => {
+  cardIdx++;
+  renderCard();
+});
+
+function markCurrentCard(know) {
+  const list = getFilteredCards();
+  if (!list.length) return;
+  const item = list[cardIdx];
+  if (know) knownIds.add(item.id);
+  else knownIds.delete(item.id);
+  persist();
+
+  const newList = getFilteredCards();
+  if (newList.length === list.length) cardIdx++;
+  renderCard();
+}
+
+document.getElementById("markKnowBtn").addEventListener("click", () => markCurrentCard(true));
+document.getElementById("markAgainBtn").addEventListener("click", () => markCurrentCard(false));
+
+let touchX = null;
+let touchY = null;
+document.getElementById("cardStage").addEventListener("touchstart", (e) => {
+  touchX = e.changedTouches[0].clientX;
+  touchY = e.changedTouches[0].clientY;
+}, { passive: true });
+
+document.getElementById("cardStage").addEventListener("touchend", (e) => {
+  if (touchX === null) return;
+  const dx = e.changedTouches[0].clientX - touchX;
+  const dy = e.changedTouches[0].clientY - touchY;
+  touchX = null;
+  touchY = null;
+  if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+    if (dx < 0) cardIdx++;
+    else cardIdx--;
+    renderCard();
+  }
+}, { passive: true });
+
+// ===================== 2. LEARN MODE =====================
+let learnQueue = [];
+let learnMastered = new Set();
+let learnAskDef = true;
+let learnLocked = false;
+
+function initLearn() {
+  learnQueue = shuffle(TERMS);
+  learnMastered = new Set();
+  renderLearn();
+}
+
+function getDistractors(target, count = 3) {
+  return shuffle(TERMS.filter(t => t.id !== target.id)).slice(0, count);
+}
+
+function renderLearn() {
+  const panel = document.getElementById("learnPanel");
+  document.getElementById("learnStats").textContent = `Освоено: ${learnMastered.size} / ${TERMS.length}`;
+  document.getElementById("learnProgress").style.width = `${(learnMastered.size / TERMS.length) * 100}%`;
+
+  if (learnQueue.length === 0) {
+    panel.innerHTML = `
+      <div style="margin:auto; text-align:center; max-width:520px;">
+        <div class="result-score" style="color:var(--success)">${TERMS.length} / ${TERMS.length}</div>
+        <h2>Все 30 терминов заучены!</h2>
+        <p style="color:var(--muted)">Вы прошли адаптивный режим без пропусков. Теперь проверьте себя в режиме «Тест / Диктант».</p>
+        <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-top:16px;">
+          <button class="btn btn-primary" onclick="initLearn()">↻ Повторить заново</button>
+          <button class="btn" onclick="document.querySelector('[data-tab=test]').click()">Перейти к тесту →</button>
+        </div>
+      </div>`;
+    return;
+  }
+
+  learnLocked = false;
+  const current = learnQueue[0];
+  const options = shuffle([current, ...getDistractors(current, 3)]);
+
+  panel.innerHTML = `
+    <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+      <span class="quiz-prompt-label">${learnAskDef ? "Выберите термин по определению" : "Выберите определение к термину"}</span>
+      <span class="status-tag learning">Осталось в раунде: ${learnQueue.length}</span>
+    </div>
+    <div class="quiz-question">${learnAskDef ? current.def : current.term}</div>
+    <div class="options-grid">
+      ${options.map((opt, idx) => `
+        <button class="opt-btn" data-id="${opt.id}">
+          <span class="opt-num">${idx + 1}</span>
+          <span>${learnAskDef ? opt.term : opt.def}</span>
+        </button>
+      `).join("")}
+    </div>
+  `;
+
+  panel.querySelectorAll(".opt-btn").forEach(btn => {
+    btn.addEventListener("click", () => handleLearnAnswer(Number(btn.dataset.id), current, panel));
+  });
+}
+
+function handleLearnAnswer(chosenId, current, panel) {
+  if (learnLocked) return;
+  learnLocked = true;
+  const isRight = chosenId === current.id;
+
+  panel.querySelectorAll(".opt-btn").forEach(b => {
+    b.disabled = true;
+    const id = Number(b.dataset.id);
+    if (id === current.id) b.classList.add("correct");
+    else if (id === chosenId && !isRight) b.classList.add("wrong");
+  });
+
+  learnQueue.shift();
+  if (isRight) {
+    learnMastered.add(current.id);
+    knownIds.add(current.id);
+    persist();
+    setTimeout(renderLearn, 650);
+  } else {
+    const insertAt = Math.min(3, learnQueue.length);
+    learnQueue.splice(insertAt, 0, current);
+    const nextWrap = document.createElement("div");
+    nextWrap.style.cssText = "display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;";
+    nextWrap.innerHTML = `
+      <span style="color:var(--danger); font-weight:700;">Ошибка — этот термин вернётся позже. Правильно: «${current.term}»</span>
+      <button class="btn btn-primary" id="learnNextBtn">Дальше →</button>
+    `;
+    panel.appendChild(nextWrap);
+    document.getElementById("learnNextBtn").addEventListener("click", renderLearn);
+  }
+}
+
+document.getElementById("learnDirBtn").addEventListener("click", (e) => {
+  learnAskDef = !learnAskDef;
+  e.target.textContent = learnAskDef ? "Вопрос: Определение → Термин" : "Вопрос: Термин → Определение";
+  renderLearn();
+});
+document.getElementById("learnRestartBtn").addEventListener("click", initLearn);
+
+// ===================== 3. TEST / DICTATION =====================
+let testMode = "choice"; // choice | write | fact
+let testLimits = [30, 15];
+let testLimitIdx = 0;
+let testItems = [];
+let testIdx = 0;
+let testScore = 0;
+let testMistakes = [];
+let factAnswers = [];
+let testLocked = false;
+
+const STOP_WORDS = new Set([
+  "года", "году", "годы", "годах", "было", "были", "стал", "стала", "стали",
+  "один", "одна", "одно", "около", "после", "через", "между", "против", "более",
+  "здесь", "этом", "этот", "была", "того", "часть", "своей", "своих", "взявший",
+  "руси", "древней", "пользовался", "также", "например", "числе", "которые"
+]);
+
+function checkFactKeywords(referenceDef, userAnswer) {
+  const normUser = normalize(userAnswer);
+  const rawTokens = referenceDef.match(/[А-Яа-яЁё0-9-]{3,}/g) || [];
+  const seen = new Set();
+  const keywords = [];
+
+  for (const tok of rawTokens) {
+    const clean = tok.toLowerCase().replace(/ё/g, "е");
+    if (clean === "гг" || clean === "вв") continue;
+    const isNum = /\d/.test(clean);
+    if (!isNum && (clean.length < 4 || STOP_WORDS.has(clean))) continue;
+    const stem = isNum ? clean : clean.slice(0, Math.min(clean.length, clean.length >= 7 ? 5 : 4));
+    if (seen.has(stem)) continue;
+    seen.add(stem);
+    const hit = isNum ? normUser.includes(clean) : normUser.includes(stem);
+    keywords.push({ label: tok, hit });
+  }
+  return keywords;
+}
+
+function buildAIPrompt(entries) {
+  const lines = [
+    "Проверь, пожалуйста, правильно ли я расписал термины по истории Древней и Средневековой Руси (оцени точность, укажи ошибки и скажи, сколько баллов из возможных можно поставить):",
+    ""
+  ];
+  entries.forEach((e, i) => {
+    lines.push(`${i + 1}. ${e.item.term}`);
+    lines.push(`Мой ответ: ${e.answer.trim() || "(нет ответа)"}`);
+    lines.push("");
+  });
+  return lines.join("\n");
+}
+
+function startTest(customItems = null) {
+  const limit = testLimits[testLimitIdx];
+  testItems = customItems ? shuffle(customItems) : shuffle(TERMS).slice(0, limit);
+  testIdx = 0;
+  testScore = 0;
+  testMistakes = [];
+  factAnswers = [];
+  renderTest();
+}
+
+function renderFactResults(panel) {
+  const evaluated = factAnswers.filter(f => f.selfStatus !== null);
+  const rightCount = factAnswers.filter(f => f.selfStatus === true).length;
+
+  panel.innerHTML = `
+    <div style="display:flex; flex-direction:column; gap:12px; height:100%;">
+      <div style="text-align:center;">
+        <div class="result-score" style="color:var(--primary)">${factAnswers.length} ответов</div>
+        <div style="color:var(--muted); font-weight:600; margin-top:4px;">
+          ${evaluated.length ? `Самооценка: ${rightCount} из ${evaluated.length} засчитано • ` : ""}Скопируйте ответы и отправьте в чат для проверки!
+        </div>
+      </div>
+
+      <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+        <button class="btn btn-primary" id="copyAllForAIBtn">📋 Скопировать все ответы для проверки в чат</button>
+        <button class="btn" id="retakeFactBtn">▶ Начать заново</button>
+      </div>
+
+      <div class="mistakes-list" style="max-height:52vh;">
+        ${factAnswers.map((f, i) => `
+          <div class="mistake-item">
+            <div style="display:flex; justify-content:space-between; gap:8px; align-items:center;">
+              <strong style="color:var(--primary)">${i + 1}. ${f.item.term}</strong>
+              ${f.selfStatus === true ? `<span class="status-tag known">Засчитано</span>` : f.selfStatus === false ? `<span class="status-tag" style="background:var(--danger-bg);color:var(--danger)">Доучить</span>` : `<span class="status-tag learning">На проверку ИИ</span>`}
+            </div>
+            <div style="margin-top:6px;"><strong>Ваш ответ:</strong> ${escapeHtml(f.answer || "—")}</div>
+            <div style="margin-top:4px; color:var(--muted);"><strong>Эталон:</strong> ${f.item.def}</div>
+          </div>
+        `).join("")}
+      </div>
+    </div>
+  `;
+
+  document.getElementById("copyAllForAIBtn").addEventListener("click", (e) => {
+    copyText(buildAIPrompt(factAnswers), e.target);
+  });
+  document.getElementById("retakeFactBtn").addEventListener("click", () => startTest());
+}
+
+function renderTest() {
+  const panel = document.getElementById("testPanel");
+  const total = testItems.length;
+  document.getElementById("testCounter").textContent = `${Math.min(testIdx, total)} / ${total}`;
+  document.getElementById("testProgress").style.width = `${(Math.min(testIdx, total) / total) * 100}%`;
+
+  if (testIdx >= total) {
+    if (testMode === "fact") {
+      renderFactResults(panel);
+      return;
+    }
+
+    const isFull = total === 30;
+    const passed = isFull ? testScore >= 15 : testScore >= Math.ceil(total / 2);
+    panel.innerHTML = `
+      <div style="display:flex; flex-direction:column; gap:12px; height:100%;">
+        <div style="text-align:center;">
+          <div class="result-score" style="color:${passed ? "var(--success)" : "var(--danger)"}">${testScore} / ${total}</div>
+          <div class="result-badge" style="background:${passed ? "var(--success-bg)" : "var(--danger-bg)"}; color:${passed ? "var(--success)" : "var(--danger)"}">
+            ${isFull
+              ? (passed ? "✓ Зачёт сдан! (проходной ≥ 15 баллов)" : "✗ Незачёт (проходной балл — 15 из 30)")
+              : (passed ? "✓ Хороший результат!" : "✗ Стоит повторить ошибки")}
+          </div>
+        </div>
+
+        ${testMistakes.length ? `
+          <div style="font-weight:700; font-size:15px;">Ошибки (${testMistakes.length}):</div>
+          <div class="mistakes-list">
+            ${testMistakes.map(m => `
+              <div class="mistake-item">
+                <div><strong style="color:var(--primary)">${m.item.term}</strong> — ${m.item.def}</div>
+                <div style="color:var(--danger); margin-top:4px;">Ваш ответ: ${escapeHtml(m.given || "пропущено")}</div>
+              </div>
+            `).join("")}
+          </div>
+        ` : `<div style="text-align:center; color:var(--success); font-weight:700; margin:auto;">Идеально! Ни одной ошибки.</div>`}
+
+        <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-top:auto;">
+          ${testMistakes.length ? `<button class="btn btn-again" id="retryMistakesBtn">↻ Отработать ошибки (${testMistakes.length})</button>` : ""}
+          <button class="btn btn-primary" id="retakeTestBtn">▶ Пройти новый тест</button>
+        </div>
+      </div>
+    `;
+    document.getElementById("retakeTestBtn").addEventListener("click", () => startTest());
+    const retryBtn = document.getElementById("retryMistakesBtn");
+    if (retryBtn) retryBtn.addEventListener("click", () => startTest(testMistakes.map(m => m.item)));
+    return;
+  }
+
+  testLocked = false;
+  const current = testItems[testIdx];
+
+  if (testMode === "choice") {
+    const options = shuffle([current, ...getDistractors(current, 3)]);
+    panel.innerHTML = `
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <span class="quiz-prompt-label">Вопрос ${testIdx + 1} из ${total} • Выберите термин</span>
+        <span style="font-weight:700; color:var(--muted)">Баллы: ${testScore}</span>
+      </div>
+      <div class="quiz-question">${current.def}</div>
+      <div class="options-grid">
+        ${options.map((opt, idx) => `
+          <button class="opt-btn" data-id="${opt.id}">
+            <span class="opt-num">${idx + 1}</span>
+            <span>${opt.term}</span>
+          </button>
+        `).join("")}
+      </div>
+    `;
+    panel.querySelectorAll(".opt-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        if (testLocked) return;
+        testLocked = true;
+        const chosenId = Number(btn.dataset.id);
+        const chosenTerm = options.find(o => o.id === chosenId)?.term || "";
+        const isRight = chosenId === current.id;
+
+        panel.querySelectorAll(".opt-btn").forEach(b => {
+          b.disabled = true;
+          const id = Number(b.dataset.id);
+          if (id === current.id) b.classList.add("correct");
+          else if (id === chosenId && !isRight) b.classList.add("wrong");
+        });
+
+        if (isRight) testScore++;
+        else testMistakes.push({ item: current, given: chosenTerm });
+
+        testIdx++;
+        setTimeout(renderTest, isRight ? 500 : 1100);
+      });
+    });
+  } else if (testMode === "write") {
+    panel.innerHTML = `
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <span class="quiz-prompt-label">Вписать термин: вопрос ${testIdx + 1} из ${total}</span>
+        <span style="font-weight:700; color:var(--muted)">Баллы: ${testScore}</span>
+      </div>
+      <div class="quiz-question">${current.def}</div>
+      <div class="write-box">
+        <input class="text-input" id="writeInput" type="text" autocomplete="off" placeholder="Введите термин (например: вервь)..." />
+        <div class="feedback-banner" id="writeFeedback"></div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <button class="btn btn-primary" id="checkWriteBtn" style="flex:1">Проверить [Enter]</button>
+          <button class="btn" id="hintWriteBtn">💡 Подсказка</button>
+          <button class="btn" id="skipWriteBtn">Не знаю</button>
+        </div>
+      </div>
+    `;
+
+    const input = document.getElementById("writeInput");
+    const fb = document.getElementById("writeFeedback");
+    input.focus();
+
+    function submitWritten(skipped = false) {
+      if (testLocked) {
+        testIdx++;
+        renderTest();
+        return;
+      }
+      testLocked = true;
+      const raw = input.value;
+      const norm = normalize(raw);
+      const valid = !skipped && current.aliases.some(a => normalize(a) === norm);
+
+      input.disabled = true;
+      if (valid) {
+        testScore++;
+        fb.className = "feedback-banner show ok";
+        fb.textContent = `✓ Верно! (${current.term})`;
+      } else {
+        testMistakes.push({ item: current, given: skipped ? "пропущено" : raw });
+        fb.className = "feedback-banner show bad";
+        fb.textContent = `✗ Правильный ответ: ${current.term}`;
+      }
+      document.getElementById("checkWriteBtn").textContent = "Следующий вопрос → [Enter]";
+      document.getElementById("hintWriteBtn").disabled = true;
+      document.getElementById("skipWriteBtn").disabled = true;
+    }
+
+    document.getElementById("checkWriteBtn").addEventListener("click", () => submitWritten(false));
+    document.getElementById("skipWriteBtn").addEventListener("click", () => submitWritten(true));
+    document.getElementById("hintWriteBtn").addEventListener("click", () => {
+      input.placeholder = `Начинается на «${current.term.slice(0, 2)}...» (${current.term.length} симв.)`;
+      input.focus();
+    });
+    input.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        submitWritten(false);
+      }
+    });
+  } else {
+    panel.innerHTML = `
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+        <span class="quiz-prompt-label">Расписать определение • Вопрос ${testIdx + 1} из ${total}</span>
+        ${factAnswers.length ? `<button class="pill active" id="finishCopyEarlyBtn">📋 Завершить и скопировать (${factAnswers.length})</button>` : `<span style="font-size:13px; color:var(--muted)">Ответы можно скопировать в чат в любой момент</span>`}
+      </div>
+      <div class="quiz-question">${current.term}</div>
+      <div class="write-box">
+        <textarea class="fact-textarea" id="factInput" placeholder="Напишите своими словами, что означает этот термин..."></textarea>
+        <div class="feedback-banner info" id="factFeedback"></div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;" id="factActionsBefore">
+          <button class="btn btn-primary" id="saveBlindBtn" style="flex:1">Сохранить для ИИ и дальше →</button>
+          <button class="btn" id="checkFactBtn" style="flex:1">👁 Проверить с эталоном</button>
+        </div>
+        <div style="display:none; gap:10px; flex-wrap:wrap;" id="factActionsAfter">
+          <button class="btn btn-know" id="factSelfOkBtn" style="flex:1">✓ Засчитать и дальше</button>
+          <button class="btn btn-again" id="factSelfBadBtn" style="flex:1">✗ Доучить и дальше</button>
+          <button class="btn" id="copyOneFactBtn">📋 Скопировать этот ответ</button>
+        </div>
+      </div>
+    `;
+
+    const ta = document.getElementById("factInput");
+    const fb = document.getElementById("factFeedback");
+    ta.focus();
+
+    const earlyBtn = document.getElementById("finishCopyEarlyBtn");
+    if (earlyBtn) {
+      earlyBtn.addEventListener("click", () => {
+        testIdx = total;
+        renderTest();
+      });
+    }
+
+    document.getElementById("saveBlindBtn").addEventListener("click", () => {
+      const ans = ta.value.trim();
+      if (!ans) {
+        ta.placeholder = "Напишите хотя бы пару слов перед сохранением (или нажмите «Проверить с эталоном»)...";
+        ta.focus();
+        return;
+      }
+      factAnswers.push({ item: current, answer: ans, selfStatus: null });
+      testIdx++;
+      renderTest();
+    });
+
+    document.getElementById("checkFactBtn").addEventListener("click", () => {
+      const ans = ta.value.trim();
+      const kws = checkFactKeywords(current.def, ans);
+      const hitCount = kws.filter(k => k.hit).length;
+      const pct = kws.length ? Math.round((hitCount / kws.length) * 100) : 0;
+
+      ta.disabled = true;
+      fb.className = "feedback-banner show info";
+      fb.innerHTML = `
+        <div><strong>Эталон:</strong> ${current.def}</div>
+        <div style="margin-top:6px; font-size:13px; color:var(--muted);">Ключевые слова и даты (совпало ${hitCount} из ${kws.length}, ${pct}%):</div>
+        <div class="kw-chips">
+          ${kws.map(k => `<span class="kw-chip ${k.hit ? "hit" : "miss"}">${k.hit ? "✓" : "•"} ${escapeHtml(k.label)}</span>`).join("")}
+        </div>
+      `;
+
+      document.getElementById("factActionsBefore").style.display = "none";
+      document.getElementById("factActionsAfter").style.display = "flex";
+    });
+
+    document.getElementById("factSelfOkBtn").addEventListener("click", () => {
+      factAnswers.push({ item: current, answer: ta.value.trim(), selfStatus: true });
+      knownIds.add(current.id);
+      persist();
+      testIdx++;
+      renderTest();
+    });
+
+    document.getElementById("factSelfBadBtn").addEventListener("click", () => {
+      factAnswers.push({ item: current, answer: ta.value.trim(), selfStatus: false });
+      knownIds.delete(current.id);
+      persist();
+      testIdx++;
+      renderTest();
+    });
+
+    document.getElementById("copyOneFactBtn").addEventListener("click", (e) => {
+      copyText(buildAIPrompt([{ item: current, answer: ta.value.trim() }]), e.target);
+    });
+  }
+}
+
+document.querySelectorAll("[data-testmode]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll("[data-testmode]").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    testMode = btn.dataset.testmode;
+    startTest();
+  });
+});
+
+document.getElementById("testCountBtn").addEventListener("click", (e) => {
+  testLimitIdx = (testLimitIdx + 1) % testLimits.length;
+  const lim = testLimits[testLimitIdx];
+  e.target.textContent = lim === 30 ? "Вопросов: 30 (полный)" : "Вопросов: 15 (быстрый)";
+  startTest();
+});
+
+document.getElementById("startTestBtn").addEventListener("click", () => startTest());
+
+// ===================== 4. LIST / GLOSSARY =====================
+function renderList() {
+  const q = normalize(document.getElementById("searchInput").value);
+  const filtered = TERMS.filter(t => !q || normalize(t.term).includes(q) || normalize(t.def).includes(q));
+  const wrap = document.getElementById("termsList");
+
+  wrap.innerHTML = filtered.map(t => {
+    const isKnown = knownIds.has(t.id);
+    return `
+      <div class="term-row">
+        <div class="term-row-head">
+          <span class="term-row-title">${t.id}. ${t.term}</span>
+          <button class="pill ${isKnown ? "active" : ""}" data-toggle-id="${t.id}" style="color:${isKnown ? "var(--success)" : "var(--muted)"}">
+            ${isKnown ? "✓ Знаю" : "Учить"}
+          </button>
+        </div>
+        <div class="term-row-def">${t.def}</div>
+      </div>
+    `;
+  }).join("");
+
+  wrap.querySelectorAll("[data-toggle-id]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const id = Number(btn.dataset.toggleId);
+      if (knownIds.has(id)) knownIds.delete(id);
+      else knownIds.add(id);
+      persist();
+      renderList();
+      updateCounts();
+    });
+  });
+}
+
+document.getElementById("searchInput").addEventListener("input", renderList);
+document.getElementById("resetProgressBtn").addEventListener("click", () => {
+  if (confirm("Сбросить отметки «Знаю» для всех 30 терминов?")) {
+    knownIds.clear();
+    persist();
+    renderList();
+    renderCard();
+  }
+});
+
+document.addEventListener("keydown", (e) => {
+  if (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA") return;
+  const activeTab = document.querySelector(".tab-btn.active")?.dataset.tab;
+
+  if (activeTab === "cards") {
+    if (e.code === "Space") {
+      e.preventDefault();
+      document.getElementById("flashcard").click();
+    } else if (e.key === "ArrowLeft") {
+      cardIdx--;
+      renderCard();
+    } else if (e.key === "ArrowRight") {
+      cardIdx++;
+      renderCard();
+    } else if (e.key === "1") {
+      markCurrentCard(false);
+    } else if (e.key === "2") {
+      markCurrentCard(true);
+    }
+  } else if (activeTab === "learn" || (activeTab === "test" && testMode === "choice")) {
+    const num = Number(e.key);
+    if (num >= 1 && num <= 4) {
+      const btns = document.querySelectorAll(`#view-${activeTab} .opt-btn`);
+      if (btns[num - 1] && !btns[num - 1].disabled) btns[num - 1].click();
+    }
+  }
+});
+
+renderCard();
+initLearn();
+startTest();
+renderList();
+</script>
+</body>
+</html>
